@@ -22,3 +22,18 @@ build/
 # Local uploads / instance data
 uploads/
 instance/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Node generated files
+node_modules/
+dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
