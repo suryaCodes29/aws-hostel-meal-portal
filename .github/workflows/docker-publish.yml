@@ -47,3 +47,22 @@ jobs:
           tags: |
             suryareddy0129/hostel-meal-portal-frontend:latest
             suryareddy0129/hostel-meal-portal-frontend:${{ github.sha }}
+            
+      - name: Check Docker Hub secret availability
+        shell: bash
+        env:
+          DH_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          if [ -n "$DH_USERNAME" ]; then
+            echo "Docker Hub username: AVAILABLE"
+          else
+            echo "Docker Hub username: MISSING"
+          fi
+
+          if [ -n "$DH_TOKEN" ]; then
+            echo "Docker Hub token: AVAILABLE"
+          else
+            echo "Docker Hub token: MISSING"
+          fi
+
