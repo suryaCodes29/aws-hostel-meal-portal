@@ -1,10 +1,12 @@
 
+
 name: Hostel Meal Portal - Docker CI/CD
 
 on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 permissions:
@@ -16,18 +18,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Checkout source code
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      # Step 2: Configure Docker Buildx
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      # Step 3: Login to Docker Hub
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.suryareddy0129 }}
-          password: ${{ secrets.dckr_pat_cOlQYfsp28ma71tauYdC32EGnQg }}
- 
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Step 4: Build and push backend image
       - name: Build and push backend image
         uses: docker/build-push-action@v6
         with:
@@ -37,6 +43,7 @@ jobs:
             suryareddy0129/hostel-meal-portal-backend:latest
             suryareddy0129/hostel-meal-portal-backend:${{ github.sha }}
 
+      # Step 5: Build and push frontend image
       - name: Build and push frontend image
         uses: docker/build-push-action@v6
         with:
@@ -47,5 +54,3 @@ jobs:
           tags: |
             suryareddy0129/hostel-meal-portal-frontend:latest
             suryareddy0129/hostel-meal-portal-frontend:${{ github.sha }}
-
-
