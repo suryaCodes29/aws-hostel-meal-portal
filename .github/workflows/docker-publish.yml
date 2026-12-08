@@ -16,43 +16,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.suryareddy0129 }}
-          password: ${{ secrets.dckr_pat_cOlQYfsp28ma71tauYdC32EGnQg }}
-
-      - name: Build and push backend image
-        uses: docker/build-push-action@v6
-        with:
-          context: ./backend
-          push: true
-          tags: |
-            suryareddy0129/hostel-meal-portal-backend:latest
-            suryareddy0129/hostel-meal-portal-backend:${{ github.sha }}
-
-      - name: Build and push frontend image
-        uses: docker/build-push-action@v6
-        with:
-          context: ./frontend
-          push: true
-          build-args: |
-            VITE_API_BASE_URL=http://localhost:8080
-          tags: |
-            suryareddy0129/hostel-meal-portal-frontend:latest
-            suryareddy0129/hostel-meal-portal-frontend:${{ github.sha }}
             
       - name: Check Docker Hub secret availability
         shell: bash
         env:
-          DH_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          DH_USERNAME: ${{ secrets.suryareddy0129 }}
+          DH_TOKEN: ${{ secrets.dckr_pat_cOlQYfsp28ma71tauYdC32EGnQg }}
         run: |
           if [ -n "$DH_USERNAME" ]; then
             echo "Docker Hub username: AVAILABLE"
