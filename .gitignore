@@ -121,3 +121,5 @@ desktop.ini
 # ==========================================
 *.tmp
 *.temp
+
+database-backups/
