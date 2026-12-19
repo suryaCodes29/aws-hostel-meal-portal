@@ -199,7 +199,18 @@ def handle_internal_server_error(error):
     )
     return jsonify({"message": "An internal server error occurred."}), 500
 
+# ============================================================
+# HEALTH CHECK
+# ============================================================
 
+@app.route("/health", methods=["GET"])
+@limiter.exempt
+def health_check():
+
+    return jsonify({
+        "status": "healthy",
+        "message": "Hostel Meal Portal Backend is running.",
+    }), 200
 # ============================================================
 # HOME
 # ============================================================
