@@ -76,19 +76,24 @@ app.config.from_object(
     Config
 )
 
-
 # ============================================================
 # CORS
 # ============================================================
+
+ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
 
 CORS(
     app,
     resources={
         r"/api/*": {
-            "origins": [
-                "http://localhost:5173",
-                "http://127.0.0.1:5173",
-            ],
+            "origins": ALLOWED_ORIGINS,
             "methods": [
                 "GET",
                 "POST",
@@ -106,7 +111,6 @@ CORS(
     supports_credentials=False,
     vary_header=True,
 )
-
 
 # ============================================================
 # DATABASE
